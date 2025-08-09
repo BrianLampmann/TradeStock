@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - TradeStock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+    <h2>Cadastro</h2>
+    <form method="POST">
+        Nome: <input type="text" name="nome" required><br>
+        Email: <input type="email" name="email" required><br>
+        Senha: <input type="password" name="senha" required><br>
+        <button type="submit">Cadastrar</button>
+    </form>
+    <a href="/login">Já tem conta? Faça login</a>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}Minha Carteira{% endblock %}
+
+{% block content %}
+<h1>Minha Carteira</h1>
+<a href="{{ url_for('adicionar_ativo') }}" class="botao">Adicionar Ativo</a>
+
+{% if not carteira %}
+    <p>Você ainda não possui ativos na sua carteira.</p>
+{% else %}
+    <p>Ativos na sua carteira:</p>
+    <table>
+        <tr>
+            <th>Código</th>
+            <th>Quantidade</th>
+            <th>Preço de Compra</th>
+            <th>Data</th>
+            <th>Ações</th>
+        </tr>
+        {% for ativo in carteira %}
+        <tr>
+            <td>{{ ativo.codigo_acao }}</td>
+            <td>{{ ativo.quantidade }}</td>
+            <td>R$ {{ ativo.preco_compra }}</td>
+            <td>{{ ativo.data_compra }}</td>
+            <td>
+                <a href="{{ url_for('editar_ativo', id=ativo.id) }}" class="botao">Editar</a> |
+                <a href="{{ url_for('excluir_ativo', id=ativo.id) }}" class="botao" onclick="return confirm('Tem certeza que deseja excluir este ativo?')">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+{% endblock %}

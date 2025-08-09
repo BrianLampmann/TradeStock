@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard - TradeStock{% endblock %}
+{% block content %}
+
+  <main class="main-content">
+    <h2>Dashboard Financeiro</h2>
+    <p>Bem-vindo ao seu painel de controle financeiro. Aqui você pode visualizar o desempenho dos seus investimentos.</p>
+    <p>Confira o saldo total, o total investido e o lucro ou prejuízo acumulado.</p>
+
+    <div class="row" style="display:flex; gap: 20px; margin-bottom: 20px;">
+      <div class="card" style="flex:1; background-color:#28a745; color:white; padding: 20px; border-radius: 8px;">
+        <h3>Saldo Total</h3>
+        <p style="font-size: 1.5rem;">
+          R$ {{ "{:,.2f}".format(saldo_total).replace(",", "X").replace(".", ",").replace("X", ".") }}
+        </p>
+      </div>
+      <div class="card" style="flex:1; background-color:#007bff; color:white; padding: 20px; border-radius: 8px;">
+        <h3>Total Investido</h3>
+        <p style="font-size: 1.5rem;">
+          R$ {{ "{:,.2f}".format(total_investido).replace(",", "X").replace(".", ",").replace("X", ".") }}
+        </p>
+      </div>
+      <div class="card" style="flex:1; background-color:#ffc107; color:#212529; padding: 20px; border-radius: 8px;">
+        <h3>Lucro/Prejuízo</h3>
+        <p style="font-size: 1.5rem;">
+          R$ {{ "{:,.2f}".format(lucro_prejuizo).replace(",", "X").replace(".", ",").replace("X", ".") }}
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="background-color: #343a40; color: white; padding: 20px; border-radius: 8px;">
+      <h5>Detalhes dos Ativos</h5>
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background-color: #3cb371; color: black;">
+            <th>Código</th>
+            <th>Quantidade</th>
+            <th>Preço Compra (R$)</th>
+            <th>Preço Atual (R$)</th>
+            <th>Valor Total (R$)</th>
+            <th>Lucro (R$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ativo in detalhes %}
+          <tr>
+            <td>{{ ativo.codigo }}</td>
+            <td>{{ ativo.quantidade }}</td>
+            <td>{{ "{:,.2f}".format(ativo.preco_compra).replace(",", "X").replace(".", ",").replace("X", ".") }}</td>
+            <td>{{ "{:,.2f}".format(ativo.preco_atual).replace(",", "X").replace(".", ",").replace("X", ".") }}</td>
+            <td>{{ "{:,.2f}".format(ativo.valor_total).replace(",", "X").replace(".", ",").replace("X", ".") }}</td>
+            <td>{{ "{:,.2f}".format(ativo.lucro).replace(",", "X").replace(".", ",").replace("X", ".") }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{% endblock %}

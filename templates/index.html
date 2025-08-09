@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}Analisar Ação | TradeStock{% endblock %}
+
+{% block content %}
+    {% if nome %}
+        <p class="saudacao">Olá, {{ nome }}!</p>
+    {% endif %}
+
+    <h1>Bem-vindo ao <strong>TradeStock</strong></h1>
+    <p>Digite o ticker da ação que deseja analisar:</p>
+
+    <form method="POST">
+        <input type="text" id="tickerInput" name="ticker" placeholder="Digite o ticker, ex: BBAS3" required autocomplete="off">
+        <br>
+        <button type="submit">Analisar</button>
+    </form>
+
+    {% if resultado %}
+        {% if resultado.erro %}
+            <p class="erro">{{ resultado.erro }}</p>
+        {% else %}
+            <div class="resultado">
+                <p><strong>Ticker:</strong> {{ resultado.ticker }}</p>
+                <p><strong>Preço atual:</strong> R$ {{ resultado.preco }}</p>
+                <p><strong>Média 10 dias:</strong> R$ {{ resultado.ema }}</p>
+                <p class="status {% if 'alta' in resultado.status.lower() %}alta{% else %}baixa{% endif %}">
+                    {{ resultado.status }}
+                </p>
+
+                {% if grafico %}
+                    <img src="data:image/png;base64,{{ grafico }}" alt="Gráfico de preço e Média 10 dias" style="max-width: 100%; margin-top: 20px;">
+                {% endif %}
+            </div>
+        {% endif %}
+    {% endif %}
+{% endblock %}

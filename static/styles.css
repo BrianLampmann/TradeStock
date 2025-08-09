@@ -1,0 +1,187 @@
+body {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    padding: 40px;
+    
+}
+
+.painel-container {
+    display: flex;
+    height: 100vh;
+}
+
+h1 {
+    color: #3cb371;
+    margin-bottom: 20px;
+}
+
+input, button {
+    padding: 12px;
+    width: 80%;
+    margin: 10px auto;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input {
+    background-color: #2e2e2e;
+    width: 90%;
+    max-width: 400px; /* Limite a largura máxima */
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    color: white;
+}
+
+button {
+    background-color: #3cb371;
+    max-width: 400px; /* Limite a largura máxima */
+    color: #121212;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+a.botao {
+    display: inline-block;
+    background-color: #3cb371;
+    color: #121212;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+a.botao:hover {
+    background-color: #00cc77;
+}
+
+
+button:hover {
+    background-color: #3cb371;
+}
+
+.resultado {
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+.status {
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.status.alta {
+    color: #3cb371;
+}
+
+.status.baixa {
+    color: #ff4444;
+}
+
+.erro {
+    color: #ff4c4c;
+    font-weight: bold;
+    font-size: 18px;
+}
+.saudacao {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #00ff99;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #121212; /* mantém fundo escuro geral */
+    color: #ffffff;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: #222;
+    color: #fff;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.sidebar a:hover {
+    color: #1e90ff;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background-color: #f0f2f5;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+th {
+    background-color: #3cb371;
+    color: black;
+}
+
+input[type="text"], input[type="number"], input[type="date"] {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    background-color: #2e2e2e;
+    color: white;
+}
+
+form button {
+    width: 90%;
+    padding: 12px;
+    background-color: #3cb371;
+    color: #121212;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+}

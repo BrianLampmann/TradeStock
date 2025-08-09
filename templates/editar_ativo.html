@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Editar Ativo{% endblock %}
+
+{% block content %}
+<h1>Editar Ativo</h1>
+<form method="POST">
+    <label>Código:</label>
+    <input type="text" name="codigo" value="{{ ativo.codigo_acao }}" required>
+
+    <label>Quantidade:</label>
+    <input type="number" name="quantidade" value="{{ ativo.quantidade }}" required>
+
+    <label>Preço de Compra:</label>
+    <input type="number" step="0.01" name="preco" value="{{ ativo.preco_compra }}" required>
+
+    <label>Data da Compra:</label>
+    <input type="date" name="data" value="{{ ativo.data_compra }}" required>
+
+    <button type="submit" class="botao">Salvar Alterações</button>
+    <a href="{{ url_for('minha_carteira') }}" class="botao">Cancelar</a>
+</form>
+{% endblock %}
